@@ -2,7 +2,7 @@
 
 WoW Forever addon that adds the cheapest way to fill a **Waylaid Crate** to its tooltip, using [Auctionator](https://www.curseforge.com/wow/addons/auctionator) prices.
 
-It reads the fill options listed in the crate's tooltip (e.g. "20 Copper Ore or 20 Tin Ore"), prices each as quantity × the cheaper of the item's AH price and the merchant price Auctionator has seen, and shows the cheapest option and its total. If the crate is partly filled and the tooltip shows how much is in it, only the remainder is priced. Hold **Shift** to list every option sorted by cost.
+It reads the bundles listed in the crate's tooltip (e.g. "- 20 Soul Dust"), prices each as quantity × the cheaper of the item's AH price and the merchant price Auctionator has seen, and shows the cheapest bundle and its total to fill an empty crate. Hold **Shift** to list every bundle sorted by cost.
 
 ## Commands
 
@@ -10,7 +10,7 @@ It reads the fill options listed in the crate's tooltip (e.g. "20 Copper Ore or 
 - `/wcc dump`: print the last crate tooltip's raw lines and what was parsed from them
 - `/wcc debug`: toggle debug output
 
-If a crate shows "Couldn't read fill options", run `/wcc dump` while or after hovering it; the parser in `Crate.lua` accepts several layouts and may need adjusting to match the real tooltip text.
+If a crate shows "Couldn't read fill options", run `/wcc dump` while or after hovering it; usually it means a bundle item's name isn't in `Items.lua` and isn't in the client's item cache yet.
 
 ## Development
 

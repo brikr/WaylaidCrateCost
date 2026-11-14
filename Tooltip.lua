@@ -4,11 +4,7 @@ local LABEL = "|cff33ccffWCC|r "
 local GRAY = CreateColor(0.6, 0.6, 0.6)
 
 local function OptionText(option)
-  local text = string.format("%dx %s", option.remaining, option.name)
-  if option.have > 0 then
-    text = text .. GRAY:WrapTextInColorCode(string.format(" (%d in crate)", option.have))
-  end
-  return text
+  return string.format("%dx %s", option.qty, option.name)
 end
 
 local function CostText(option)
@@ -42,8 +38,6 @@ TooltipDataProcessor.AddTooltipPostCall(Enum.TooltipDataType.Item, function(tool
       local option = options[index]
       tooltip:AddDoubleLine("    " .. OptionText(option), CostText(option), 0.8, 0.8, 0.8, 1, 1, 1)
     end
-  elseif #options > 1 then
-    tooltip:AddLine(LABEL .. GRAY:WrapTextInColorCode(string.format("Shift: show all %d options", #options)))
   end
   ns.Debug("%s: %d options, cheapest %s", itemName, #options, cheapest.name)
 end)
