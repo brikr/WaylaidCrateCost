@@ -10,7 +10,9 @@
 ## IconTexture: Interface\Icons\INV_Crate_01
 
 Core.lua
+Options.lua
 Pricing.lua
 Items.lua
 Crate.lua
+Ranking.lua
 Tooltip.lua

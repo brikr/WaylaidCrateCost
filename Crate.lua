@@ -10,6 +10,37 @@ function Crate.IsCrate(itemName)
   return itemName ~= nil and itemName:lower():find("waylaid crate", 1, true) ~= nil
 end
 
+-- Merchant's Favor from a white (common) crate of each tier; green crates give double.
+local FAVOR_BY_TIER = {
+  apprentice = 5,
+  journeyman = 10,
+  expert = 15,
+  artisan = 20,
+}
+
+-- Merchant's Favor the crate rewards on turn-in, or nil if its tier/quality is unknown.
+function Crate.GetFavor(itemID, itemName)
+  local lower = itemName:lower()
+  local base
+  for tier, favor in pairs(FAVOR_BY_TIER) do
+    if lower:find(tier, 1, true) then
+      base = favor
+      break
+    end
+  end
+  local quality = C_Item.GetItemQualityByID(itemID)
+  if not base or not quality then
+    return
+  end
+  -- 2 = Uncommon (green).
+  return quality >= 2 and base * 2 or base
+end
+
+-- The crate's own auction price, or nil if Auctionator has none.
+function Crate.GetCratePrice(itemID)
+  return Auctionator.API.v1.GetAuctionPriceByItemID(ns.callerID, itemID)
+end
+
 -- Strips color codes (|cffRRGGBB, |cnNAME:, |r), textures and bullets from a tooltip line.
 local function Clean(text)
   text = text:gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|cn[^:]*:", ""):gsub("|r", "")
@@ -65,12 +96,16 @@ function Crate.PriceOptions(options)
   return options
 end
 
-function Crate.Evaluate(tooltipLines)
+-- Prices the bundles listed in tooltip data lines ({ leftText = ... } tables).
+-- remember = true keeps the lines for /wcc dump.
+function Crate.Evaluate(tooltipLines, remember)
   local lines = {}
   for _, line in ipairs(tooltipLines) do
     table.insert(lines, line.leftText or "")
   end
-  lastLines = lines
+  if remember then
+    lastLines = lines
+  end
   return Crate.PriceOptions(Crate.ParseOptions(lines))
 end
 

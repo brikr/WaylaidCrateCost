@@ -30,23 +30,14 @@ function ns.Debug(fmt, ...)
   end
 end
 
-local DEFAULTS = {
-  debug = false,
-  -- Show every fill option (sorted by cost) instead of only the cheapest.
-  showAll = false,
-}
-
 ns.RegisterEvent("ADDON_LOADED", function(loadedName)
   if loadedName ~= addonName then
     return
   end
   WaylaidCrateCostDB = WaylaidCrateCostDB or {}
   ns.db = WaylaidCrateCostDB
-  for key, value in pairs(DEFAULTS) do
-    if ns.db[key] == nil then
-      ns.db[key] = value
-    end
-  end
+  -- showAll moved into ns.db.options.
+  ns.db.showAll = nil
 end)
 
 SLASH_WAYLAIDCRATECOST1 = "/wcc"
@@ -55,14 +46,11 @@ SlashCmdList.WAYLAIDCRATECOST = function(msg)
   if cmd == "debug" then
     ns.db.debug = not ns.db.debug
     ns.Print("debug %s", ns.db.debug and "on" or "off")
-  elseif cmd == "all" then
-    ns.db.showAll = not ns.db.showAll
-    ns.Print("show all options %s (hold Shift to show them either way)", ns.db.showAll and "on" or "off")
+  elseif cmd == "best" then
+    ns.Ranking.PrintBest()
   elseif cmd == "dump" then
     ns.Crate.DumpLastTooltip()
   else
-    ns.Print("/wcc all - toggle listing every fill option")
-    ns.Print("/wcc dump - print the last Waylaid Crate tooltip's lines and how they parsed")
-    ns.Print("/wcc debug - toggle debug output")
+    ns.OpenOptions()
   end
 end
