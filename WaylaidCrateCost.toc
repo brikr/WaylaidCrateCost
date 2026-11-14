@@ -1,0 +1,16 @@
+## Interface: 16001
+## Title: Waylaid Crate Cost
+## Notes: Shows the cheapest way to fill a Waylaid Crate using Auctionator prices.
+## Author: Brik
+## Version: @project-version@
+## Category: Auction
+## X-Category: Auction
+## Dependencies: Auctionator
+## SavedVariables: WaylaidCrateCostDB
+## IconTexture: Interface\Icons\INV_Crate_01
+
+Core.lua
+Pricing.lua
+Items.lua
+Crate.lua
+Tooltip.lua

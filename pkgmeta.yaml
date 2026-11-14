@@ -1,0 +1,8 @@
+package-as: WaylaidCrateCost
+
+enable-nolib-creation: no
+
+ignore:
+  - scripts
+  - README.md
+  - pkgmeta.yaml
