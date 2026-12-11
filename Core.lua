@@ -50,7 +50,9 @@ SlashCmdList.WAYLAIDCRATECOST = function(msg)
     ns.Ranking.PrintBest()
   elseif cmd == "dump" then
     ns.Crate.DumpLastTooltip()
-  else
+  elseif cmd == "settings" or cmd == "options" or cmd == "config" then
     ns.OpenOptions()
+  else
+    ns.Window.Toggle()
   end
 end

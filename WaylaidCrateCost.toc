@@ -16,3 +16,4 @@ Items.lua
 Crate.lua
 Ranking.lua
 Tooltip.lua
+Window.lua

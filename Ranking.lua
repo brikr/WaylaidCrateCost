@@ -35,35 +35,45 @@ local function LoadCrates(onDone)
   C_Timer.After(LOAD_TIMEOUT, Finish)
 end
 
--- Returns { itemID, cheapest, cratePrice, favor, total, perFavor } or nil with a reason.
-local function Evaluate(itemID)
+-- Prices one crate. Returns a row { itemID, name, cheapest, fillCost, cratePrice, favor,
+-- total, perFavor } where any price can be nil, or nil when the crate isn't loaded yet.
+local function Describe(itemID)
   local name = C_Item.GetItemInfo(itemID)
   local data = C_TooltipInfo.GetItemByID(itemID)
   if not name or not data or not data.lines then
+    return nil
+  end
+  local cheapest = ns.Crate.Evaluate(data.lines)[1]
+  local row = {
+    itemID = itemID,
+    name = name,
+    cheapest = cheapest,
+    fillCost = cheapest and cheapest.cost,
+    cratePrice = ns.Crate.GetCratePrice(itemID),
+    favor = ns.Crate.GetFavor(itemID, name),
+  }
+  if row.fillCost and row.cratePrice then
+    row.total = row.fillCost + row.cratePrice
+    if row.favor then
+      row.perFavor = row.total / row.favor
+    end
+  end
+  return row
+end
+
+-- Returns a fully priced row or nil with a reason.
+local function Evaluate(itemID)
+  local row = Describe(itemID)
+  if not row then
     return nil, "not loaded"
-  end
-  local options = ns.Crate.Evaluate(data.lines)
-  local cheapest = options[1]
-  if not cheapest or not cheapest.cost then
+  elseif not row.fillCost then
     return nil, "no bundle prices"
-  end
-  local cratePrice = ns.Crate.GetCratePrice(itemID)
-  if not cratePrice then
+  elseif not row.cratePrice then
     return nil, "no crate price"
-  end
-  local favor = ns.Crate.GetFavor(itemID, name)
-  if not favor then
+  elseif not row.favor then
     return nil, "unknown favor"
   end
-  local total = cheapest.cost + cratePrice
-  return {
-    itemID = itemID,
-    cheapest = cheapest,
-    cratePrice = cratePrice,
-    favor = favor,
-    total = total,
-    perFavor = total / favor,
-  }
+  return row
 end
 
 local function Report(crateIDs)
@@ -107,5 +117,21 @@ function Ranking.PrintBest()
   LoadCrates(function(crateIDs)
     running = false
     Report(crateIDs)
+  end)
+end
+
+-- Calls onDone(rows) with a row (see Describe) for every crate that loaded.
+function Ranking.Collect(onDone)
+  LoadCrates(function(crateIDs)
+    local rows = {}
+    for _, itemID in ipairs(crateIDs) do
+      local row = Describe(itemID)
+      if row then
+        table.insert(rows, row)
+      else
+        ns.Debug("skipped %s: not loaded", itemID)
+      end
+    end
+    onDone(rows)
   end)
 end

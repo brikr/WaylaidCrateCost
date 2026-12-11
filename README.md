@@ -11,8 +11,10 @@ Optional extra lines:
 
 ## Commands
 
-- `/wcc`: open options (also under Options → AddOns): list every bundle, show cost per Merchant's Favor, and when to include the crate's AH price (never / only in the Auction House / always)
-- `/wcc best`: print the 5 crates with the lowest cost per Merchant's Favor, counting the crate's AH price plus its cheapest bundle (also a button in options). Crates or bundles Auctionator has no price for are skipped.- `/wcc dump`: print the last crate tooltip's raw lines and what was parsed from them
+- `/wcc`: open a sortable table of every Waylaid Crate with its AH price, cheapest fill price and cost per Merchant's Favor (crate + fill), plus the time of the last Auctionator scan. Click a column header to sort; hover a row for the crate tooltip.
+- `/wcc settings`: open options (also the Settings button in the table, or Options → AddOns): list every bundle, show cost per Merchant's Favor, and when to include the crate's AH price (never / only in the Auction House / always)
+- `/wcc best`: print the 5 crates with the lowest cost per Merchant's Favor, counting the crate's AH price plus its cheapest bundle (also a button in options). Crates or bundles Auctionator has no price for are skipped.
+- `/wcc dump`: print the last crate tooltip's raw lines and what was parsed from them
 - `/wcc debug`: toggle debug output
 
 If a crate shows "Couldn't read fill options", run `/wcc dump` while or after hovering it; usually it means a bundle item's name isn't in `Items.lua` and isn't in the client's item cache yet.
